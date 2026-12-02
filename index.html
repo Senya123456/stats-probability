@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability Labs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Probability Labs</h1>
+      <p class="tagline">Theoretical probability you can see: independent &amp; dependent events, step by step.</p>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="dice">Two Dice</button>
+        <button role="tab" data-tab="spinner">Spinner</button>
+        <button role="tab" data-tab="tree">Tree Diagrams</button>
+        <button role="tab" data-tab="table">Two-Way Tables</button>
+        <button role="tab" data-tab="venn">Venn &amp; Rules</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ============ DICE ============ -->
+    <section class="lab" id="lab-dice" role="tabpanel" hidden>
+      <div class="lab-head">
+        <h2>Two Dice: the sample space</h2>
+        <p class="big-idea">36 equally likely outcomes. <b>P(A) = favorable outcomes ÷ total outcomes.</b> Add a “given” condition to shrink the sample space.</p>
+      </div>
+      <div class="lab-grid">
+        <aside class="card controls">
+          <label class="field">Event A
+            <div class="row"><select id="dice-event"></select><input id="dice-param" type="number" class="num-in"></div>
+          </label>
+          <label class="field">Given (optional)
+            <div class="row"><select id="dice-given"></select><input id="dice-gparam" type="number" class="num-in"></div>
+          </label>
+          <div class="legend">
+            <span><i class="sw sw-a"></i>in A</span>
+            <span><i class="sw sw-out"></i>ruled out by “given”</span>
+          </div>
+          <hr>
+          <div class="dice-pair">
+            <div class="die red" id="die1"></div>
+            <div class="die blue" id="die2"></div>
+          </div>
+          <div class="row btns">
+            <button class="btn primary" id="dice-roll">Roll</button>
+            <button class="btn" id="dice-roll100">Roll 100×</button>
+            <button class="btn ghost" id="dice-reset">Reset</button>
+          </div>
+          <p class="sim" id="dice-sim"></p>
+        </aside>
+        <div class="card stage">
+          <div class="grid-wrap"><table class="dice-grid" id="dice-grid"></table></div>
+        </div>
+      </div>
+      <div class="card calc" id="dice-calc"></div>
+      <div class="card practice" id="dice-practice"></div>
+    </section>
+
+    <!-- ============ SPINNER ============ -->
+    <section class="lab" id="lab-spinner" role="tabpanel" hidden>
+      <div class="lab-head">
+        <h2>Spinner: repeated independent trials</h2>
+        <p class="big-idea">Each spin ignores the last one, so the spins are <b>independent</b>: multiply. For “at least one,” use the <b>complement</b>.</p>
+      </div>
+      <div class="lab-grid">
+        <aside class="card controls">
+          <div class="field">Sections <span class="hint">(size in equal parts)</span>
+            <div id="spin-sectors" class="sector-list"></div>
+            <div class="row btns">
+              <button class="btn small" id="spin-add">+ Add color</button>
+              <select id="spin-preset" class="small-select">
+                <option value="">Presets…</option>
+                <option value="equal4">4 equal</option>
+                <option value="halves">½, ¼, ⅛, ⅛</option>
+                <option value="three">3 : 2 : 1</option>
+                <option value="two">2 colors, 1 : 2</option>
+              </select>
+            </div>
+          </div>
+          <hr>
+          <label class="field">Number of spins
+            <div class="seg" id="spin-n"></div>
+          </label>
+          <label class="field">Event
+            <select id="spin-event">
+              <option value="all">Every spin lands on X</option>
+              <option value="none">No spin lands on X</option>
+              <option value="atLeast">At least one spin lands on X</option>
+              <option value="seq">Spin 1 is X, spin 2 is Y</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="field grow">X <select id="spin-x"></select></label>
+            <label class="field grow" id="spin-y-wrap">Y <select id="spin-y"></select></label>
+          </div>
+        </aside>
+        <div class="card stage spinner-stage">
+          <div class="spinner-box">
+            <div class="pointer"></div>
+            <div class="wheel" id="wheel"></div>
+          </div>
+          <div class="spin-side">
+            <button class="btn primary" id="spin-go">Spin</button>
+            <div class="chips" id="spin-results"></div>
+            <p class="sim" id="spin-sim"></p>
+            <button class="btn ghost small" id="spin-reset">Reset tally</button>
+          </div>
+        </div>
+      </div>
+      <div class="card calc" id="spin-calc"></div>
+      <div class="card practice" id="spin-practice"></div>
+    </section>
+
+    <!-- ============ TREE ============ -->
+    <section class="lab" id="lab-tree" role="tabpanel" hidden>
+      <div class="lab-head">
+        <h2>Tree Diagrams: drawing marbles from a bag</h2>
+        <p class="big-idea">Multiply <b>along</b> a branch, add <b>across</b> branches. Without replacement, the second draw <b>depends</b> on the first.</p>
+      </div>
+      <div class="lab-grid">
+        <aside class="card controls">
+          <div class="field">Bag contents
+            <div id="tree-counts" class="sector-list"></div>
+          </div>
+          <div class="bag" id="tree-bag"></div>
+          <hr>
+          <label class="field">Draws
+            <div class="seg" id="tree-draws"></div>
+          </label>
+          <label class="field">Replacement
+            <div class="seg" id="tree-replace"></div>
+          </label>
+          <label class="field">Event
+            <select id="tree-event">
+              <option value="all">All draws are X</option>
+              <option value="none">No draw is X</option>
+              <option value="atLeast">At least one X</option>
+              <option value="exactly1">Exactly one X</option>
+              <option value="same">All the same color</option>
+              <option value="seq">1st is X, 2nd is Y</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="field grow">X <select id="tree-x"></select></label>
+            <label class="field grow" id="tree-y-wrap">Y <select id="tree-y"></select></label>
+          </div>
+          <div class="row btns">
+            <button class="btn" id="tree-draw">Simulate a draw</button>
+          </div>
+          <p class="sim" id="tree-sim"></p>
+        </aside>
+        <div class="card stage">
+          <div class="tree-wrap" id="tree-svg"></div>
+        </div>
+      </div>
+      <div class="card calc" id="tree-calc"></div>
+      <div class="card practice" id="tree-practice"></div>
+    </section>
+
+    <!-- ============ TWO-WAY TABLE ============ -->
+    <section class="lab" id="lab-table" role="tabpanel" hidden>
+      <div class="lab-head">
+        <h2>Two-Way Tables: conditional probability &amp; independence</h2>
+        <p class="big-idea"><b>P(A | B)</b>: look only at the B column. A and B are independent when <b>P(A | B) = P(A)</b>.</p>
+      </div>
+      <div class="lab-grid">
+        <aside class="card controls">
+          <label class="field">Data set
+            <select id="tw-preset">
+              <option value="transport">Grade vs. way to school</option>
+              <option value="pets">Handedness vs. pet preference</option>
+              <option value="sport">Plays a sport vs. honor roll</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="field grow">A (row) <select id="tw-a"></select></label>
+            <label class="field grow">B (column) <select id="tw-b"></select></label>
+          </div>
+          <p class="hint">Click a result to see which cells it uses. You can edit any count or label.</p>
+          <div class="results" id="tw-results"></div>
+        </aside>
+        <div class="card stage">
+          <div class="grid-wrap"><table class="tw" id="tw-table"></table></div>
+          <div class="row btns tw-size">
+            <button class="btn small ghost" id="tw-addrow">+ row</button>
+            <button class="btn small ghost" id="tw-delrow">− row</button>
+            <button class="btn small ghost" id="tw-addcol">+ column</button>
+            <button class="btn small ghost" id="tw-delcol">− column</button>
+          </div>
+          <h3 class="sub">Segmented bar graph</h3>
+          <p class="hint">If the bars split the same way for every row, the variables are independent.</p>
+          <div id="tw-mosaic"></div>
+        </div>
+      </div>
+      <div class="card calc" id="tw-calc"></div>
+      <div class="card practice" id="tw-practice"></div>
+    </section>
+
+    <!-- ============ VENN ============ -->
+    <section class="lab" id="lab-venn" role="tabpanel" hidden>
+      <div class="lab-head">
+        <h2>Venn Diagrams &amp; the probability rules</h2>
+        <p class="big-idea"><b>Mutually exclusive</b> means no overlap. <b>Independent</b> means P(A and B) = P(A)·P(B). They are not the same thing!</p>
+      </div>
+      <div class="lab-grid">
+        <aside class="card controls">
+          <label class="field">P(A) = <b id="v-a-out"></b>
+            <input type="range" id="v-a" min="0" max="1" step="0.01">
+          </label>
+          <label class="field">P(B) = <b id="v-b-out"></b>
+            <input type="range" id="v-b" min="0" max="1" step="0.01">
+          </label>
+          <label class="field">P(A and B) = <b id="v-ab-out"></b>
+            <input type="range" id="v-ab" min="0" max="1" step="0.01">
+          </label>
+          <div class="row btns">
+            <button class="btn small" id="v-indep">Make independent</button>
+            <button class="btn small" id="v-me">Make mutually exclusive</button>
+          </div>
+          <hr>
+          <label class="field">Shade
+            <select id="v-shade">
+              <option value="union">A or B (A ∪ B)</option>
+              <option value="inter">A and B (A ∩ B)</option>
+              <option value="aonly">A only</option>
+              <option value="bonly">B only</option>
+              <option value="neither">Neither</option>
+              <option value="acomp">Not A (Aᶜ)</option>
+              <option value="agb">A given B</option>
+              <option value="bga">B given A</option>
+            </select>
+          </label>
+          <div class="badges" id="v-badges"></div>
+        </aside>
+        <div class="card stage">
+          <div id="v-svg"></div>
+        </div>
+      </div>
+      <div class="card calc" id="v-calc"></div>
+      <div class="card practice" id="v-practice"></div>
+    </section>
+
+  </main>
+
+  <footer class="wrap foot">Probability Labs · made for AP Statistics</footer>
+
+  <script src="js/util.js"></script>
+  <script src="js/dice.js"></script>
+  <script src="js/spinner.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/venn.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
