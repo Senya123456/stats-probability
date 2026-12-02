@@ -11,6 +11,6 @@ It is plain HTML, CSS and JavaScript with no build step. Open `index.html` in a 
 | **Two-Way Tables** | P(A), P(A and B), P(A or B), P(A \| B), with highlighted numerator and denominator cells, an independence check, and a segmented bar graph. |
 | **Venn & Rules** | Area-scaled Venn diagram. Addition rule, complements, conditional probability, and mutually exclusive vs. independent. |
 
-Every tab has a **Practice** card with randomized questions. Answers can be fractions, decimals, or percents. **Show me** loads the question into the lab.
+Every tab ends with a **Practice set** of 3, 5 or 10 questions, all shown at once. Each question has its own answer box and a **Reroll** button. **Check all** grades the whole set and **New set** replaces every question. Answers can be fractions, decimals, or percents, and **Show me** loads a question into the lab above it.
 
 Link to a single lab with a hash, for example `index.html#tree` or `index.html#venn`.

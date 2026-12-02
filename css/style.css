@@ -139,9 +139,18 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--accen
 .dec { color: var(--muted); font-size: .95rem; }
 
 /* ---------- practice ---------- */
-.practice .q { font-size: 1.05rem; margin: 0 0 10px; }
-.practice .row input { max-width: 180px; }
-.practice .fb { margin-top: 10px; padding: 8px 12px; border-radius: 9px; }
+.p-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.p-head h3 { margin: 0; }
+.p-score { margin: 4px 0 8px; font-size: .95rem; }
+.p-list { margin: 0; padding-left: 26px; display: grid; gap: 10px; }
+.p-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; border-left-width: 4px; }
+.p-item::marker { font-weight: 700; color: var(--muted); }
+.p-item.ok { border-left-color: var(--good); }
+.p-item.no { border-left-color: var(--bad); }
+.practice .q { font-size: 1rem; margin: 0 0 8px; }
+.practice .row input { max-width: 170px; padding: 5px 8px; }
+.practice .reroll { margin-left: auto; }
+.practice .fb { margin-top: 8px; padding: 7px 12px; border-radius: 9px; font-size: .95rem; }
 .practice .fb.good { background: var(--good-soft); }
 .practice .fb.bad { background: var(--bad-soft); }
 .practice .fb.show { background: var(--accent-soft); }
