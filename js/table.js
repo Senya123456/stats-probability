@@ -120,17 +120,26 @@
   render();
 
   /* ---------- practice ---------- */
+  // each problem carries its own copy of the table, so it never depends on what's in the lab
+  function tableHtml(t) {
+    const rT = (i) => t.d[i].reduce((s, x) => s + x, 0), cT = (j) => t.d.reduce((s, r) => s + r[j], 0);
+    let h = `<table class="mini"><tr><th></th>${t.cols.map((c) => `<th>${esc(c)}</th>`).join('')}<th>Total</th></tr>`;
+    t.rows.forEach((r, i) => { h += `<tr><th>${esc(r)}</th>${t.d[i].map((v) => `<td>${v}</td>`).join('')}<td><b>${rT(i)}</b></td></tr>`; });
+    h += `<tr><th>Total</th>${t.cols.map((_, j) => `<td><b>${cT(j)}</b></td>`).join('')}<td><b>${t.d.flat().reduce((s, x) => s + x, 0)}</b></td></tr></table>`;
+    return h;
+  }
   practice($('#tw-practice'), () => {
-    const a = rand(0, st.rows.length - 1), b = rand(0, st.cols.length - 1);
-    const saved = { a: st.a, b: st.b };
-    st.a = a; st.b = b;
+    const key = pick(Object.keys(PRESETS)), snap = clone(PRESETS[key]);
+    const a = rand(0, snap.rows.length - 1), b = rand(0, snap.cols.length - 1);
+    const saved = { ...clone(st), a: st.a, b: st.b, sel: st.sel };
+    Object.assign(st, clone(snap), { a, b });
     const R = pick(results().filter((r) => r.d > 0));
-    st.a = saved.a; st.b = saved.b;
+    Object.assign(st, saved);
     const ans = F(R.n, R.d);
     return {
-      q: `Using the table above, find <b>${esc(R.lbl)}</b>.`,
+      q: `Using this table, find <b>${esc(R.lbl)}</b>.${tableHtml(snap)}`,
       ans, solution: `${esc(R.why)}: ${R.n}/${R.d} = <b>${ans}</b> ≈ ${dec(ans)}.`,
-      show: () => { st.a = a; st.b = b; st.sel = R.id; render(); },
+      show: () => { Object.assign(st, clone(snap), { a, b, sel: R.id }); $('#tw-preset').value = key; render(); },
     };
   });
 })();
