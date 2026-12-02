@@ -50,7 +50,7 @@
     const SH = 'var(--accent)';
     const cA = (attrs = '') => `<circle cx="${xA}" cy="${y}" r="${rA}" ${attrs}/>`;
     const cB = (attrs = '') => `<circle cx="${xB}" cy="${y}" r="${rB}" ${attrs}/>`;
-    const rect = (attrs = '') => `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" ${attrs}/>`;
+    const rect = (attrs = '') => `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="22" ${attrs}/>`;
     const defs = `<defs>
       <clipPath id="vClipA">${cA()}</clipPath>
       <clipPath id="vClipB">${cB()}</clipPath>
